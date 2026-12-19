@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Gallery | Divya Jyoti Public School, Chandauli</title>
+    <meta name="description" content="Photo gallery of Divya Jyoti Public School, Chandauli - Events, Sports, Teacher's Day and Infrastructure.">
+    <style>
+        :root { --bg-dark: #050508; --neon-gold: #D4AF37; --transition: all 0.3s ease; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: var(--bg-dark); color: #fff; overflow-x: hidden; }
+        
+        /* Navbar */
+        nav { position: fixed; top: 0; width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 20px 5%; background: rgba(5,5,8,0.95); backdrop-filter: blur(15px); border-bottom: 1px solid rgba(212,175,55,0.2); z-index: 1000; }
+        .logo { font-family: 'Playfair Display', serif; font-size: clamp(1.2rem, 4vw, 1.6rem); color: #fff; font-weight: 800; }
+        .logo span { color: var(--neon-gold); font-size: 0.6rem; display: block; letter-spacing: 3px; }
+        .menu-btn { font-size: 1.8rem; color: var(--neon-gold); cursor: pointer; background: none; border: none; }
+        
+        /* Sidebar */
+        .sidebar { position: fixed; top: 0; right: -300px; width: 280px; height: 100vh; overflow-y: auto; background: #0a0c10; border-left: 2px solid var(--neon-gold); transition: 0.4s ease; z-index: 2000; padding: 28px 18px; box-shadow: -5px 0 20px rgba(0,0,0,0.8); }
+        .sidebar.active { right: 0; }
+        .close-btn { font-size: 1.8rem; color: #fff; cursor: pointer; float: right; margin-bottom: 20px; transition: 0.3s; }
+        .close-btn:hover { color: var(--neon-gold); }
+        .sidebar-links { display: flex; flex-direction: column; gap: 8px; clear: both; }
+        .sidebar-links a { color: #fff; text-decoration: none; font-size: 1rem; padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 13px; border-radius: 6px; transition: 0.3s; }
+        .sidebar-links a:hover { color: var(--neon-gold); background: rgba(212,175,55,0.05); padding-left: 20px; }
+
+        /* Hero Section */
+        .page-hero { padding: 140px 5% 40px; text-align: center; }
+        .page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 6vw, 3.5rem); text-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+        .page-hero h1 span { color: var(--neon-gold); }
+
+        /* Tabs */
+        .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 0 5% 40px; }
+        .tab-btn { background: rgba(255,255,255,0.05); border: 1px solid rgba(212,175,55,0.3); color: #ddd; padding: 10px 24px; border-radius: 50px; cursor: pointer; font-size: 0.95rem; transition: var(--transition); font-family: 'Poppins', sans-serif; font-weight: 500; }
+        .tab-btn.active, .tab-btn:hover { background: var(--neon-gold); color: #050508; border-color: var(--neon-gold); box-shadow: 0 4px 15px rgba(212,175,55,0.3); transform: translateY(-2px); }
+
+        /* Gallery Grid */
+        .gallery-section { max-width: 1300px; margin: 0 auto 60px; padding: 0 5%; animation: fadeIn 0.5s ease-in-out; }
+        .gallery-section h2 { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 30px; border-left: 5px solid var(--neon-gold); padding-left: 15px; color: #fff; }
+        
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        
+        .gallery-item { position: relative; border-radius: 12px; overflow: hidden; height: 220px; border: 1px solid rgba(212,175,55,0.15); background: #111; box-shadow: 0 5px 15px rgba(0,0,0,0.5); display: block; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease, filter 0.3s ease; filter: brightness(0.85); }
+        .gallery-item:hover img { transform: scale(1.1); filter: brightness(1.1); }
+        .gallery-item:hover { border-color: var(--neon-gold); box-shadow: 0 8px 25px rgba(212,175,55,0.25); z-index: 2; }
+
+        footer { text-align: center; padding: 40px; border-top: 1px solid rgba(255,255,255,0.05); color: #888; background: #020203; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ============================================================
+           MOBILE RESPONSIVENESS FIX (Yahan gadbad theek ki hai)
+           ============================================================ */
+        @media (max-width: 768px) {
+            .page-hero { padding: 120px 5% 30px; }
+            .tabs { gap: 8px; }
+            .tab-btn { padding: 8px 16px; font-size: 0.8rem; }
+            .gallery-section h2 { font-size: 1.5rem; margin-bottom: 20px; }
+            
+            /* Mobile par 2 column grid aur perfect image height */
+            .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+            .gallery-item { height: 140px; } 
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">DIVYA JYOTI <span>Public School</span></div>
+        <button class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+    </nav>
+
+    <div class="sidebar" id="sidebar">
+        <i class="fas fa-times close-btn" onclick="toggleSidebar()"></i>
+        <div class="sidebar-links">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="about.html"><i class="fas fa-book-open"></i> About Legacy</a>
+            <a href="gallery.html" style="color: var(--neon-gold);"><i class="fas fa-images"></i> Full Gallery</a>
+            <a href="admission.html"><i class="fas fa-user-graduate"></i> Admission Query</a>
+            <a href="contact.html"><i class="fas fa-address-book"></i> Contact Us</a>
+            <hr style="border-color: #333; margin: 8px 0;">
+            <a href="admin-login.html" style="color: #ff4757;"><i class="fas fa-user-shield"></i> Admin Login</a>
+        </div>
+    </div>
+
+    <div class="page-hero">
+        <h1>Photo <span>Gallery</span></h1>
+        <p style="color:#bbb; margin-top:10px;">Moments from campus life at Divya Jyoti Public School.</p>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" data-target="infra">Infrastructure</button>
+        <button class="tab-btn" data-target="events">Events</button>
+        <button class="tab-btn" data-target="sports">Sports</button>
+        <button class="tab-btn" data-target="teachers">Teacher's Day</button>
+        <button class="tab-btn" data-target="awards">Awards</button> <!-- NEW AWARDS TAB -->
+        <button class="tab-btn" data-target="moments">More Moments</button>
+    </div>
+
+    <!-- 1. Infrastructure -->
+    <div class="gallery-section" id="infra">
+        <h2>Infrastructure</h2>
+        <div class="gallery-grid">
+            <a class="gallery-item" href="https://i.ibb.co/990PFnDz/IMG-20260701-WA0006.jpg" target="_blank"><img src="https://i.ibb.co/990PFnDz/IMG-20260701-WA0006.jpg" alt="Infrastructure"></a>
+            <a class="gallery-item" href="https://i.ibb.co/bRm1LXQP/IMG-20260701-WA0019.jpg" target="_blank"><img src="https://i.ibb.co/bRm1LXQP/IMG-20260701-WA0019.jpg" alt="Infrastructure"></a>
+            <a class="gallery-item" href="https://i.ibb.co/q3k709Kj/IMG-20260701-WA0021.jpg" target="_blank"><img src="https://i.ibb.co/q3k709Kj/IMG-20260701-WA0021.jpg" alt="Infrastructure"></a>
+            <a class="gallery-item" href="https://i.ibb.co/20N99QyR/IMG-20260701-WA0024.jpg" target="_blank"><img src="https://i.ibb.co/20N99QyR/IMG-20260701-WA0024.jpg" alt="Infrastructure"></a>
+            <a class="gallery-item" href="https://i.ibb.co/dJxDSCCP/IMG-20260701-WA0023.jpg" target="_blank"><img src="https://i.ibb.co/dJxDSCCP/IMG-20260701-WA0023.jpg" alt="Infrastructure"></a>
+            <a class="gallery-item" href="https://cache.careers360.mobi/media/schools/social-media/media-gallery/17662/2023/3/14/School%20building.jpg" target="_blank"><img src="https://cache.careers360.mobi/media/schools/social-media/media-gallery/17662/2023/3/14/School%20building.jpg" alt="School Building"></a>
+            <a class="gallery-item" href="https://cache.careers360.mobi/media/schools/social-media/media-gallery/17662/2023/3/14/Library.jpg" target="_blank"><img src="https://cache.careers360.mobi/media/schools/social-media/media-gallery/17662/2023/3/14/Library.jpg" alt="Library"></a>
+        </div>
+    </div>
+
+    <!-- 2. Events -->
+    <div class="gallery-section" id="events" style="display:none;">
+        <h2>Events</h2>
+        <div class="gallery-grid">
+            <a class="gallery-item" href="https://i.ibb.co/3yxYpPnP/IMG-20260701-WA0027.jpg" target="_blank"><img src="https://i.ibb.co/3yxYpPnP/IMG-20260701-WA0027.jpg" alt="Event"></a>
+            <a class="gallery-item" href="https://i.ibb.co/fY9xv6TR/IMG-20260701-WA0026.jpg" target="_blank"><img src="https://i.ibb.co/fY9xv6TR/IMG-20260701-WA0026.jpg" alt="Event"></a>
+            <a class="gallery-item" href="https://i.ibb.co/vvXY74RV/IMG-20260701-WA0025.jpg" target="_blank"><img src="https://i.ibb.co/vvXY74RV/IMG-20260701-WA0025.jpg" alt="Event"></a>
+            <a class="gallery-item" href="https://i.ibb.co/nMthktdM/IMG-20260701-WA0016.jpg" target="_blank"><img src="https://i.ibb.co/nMthktdM/IMG-20260701-WA0016.jpg" alt="Event"></a>
+            <a class="gallery-item" href="https://i.ibb.co/yc0m3dYt/IMG-20260701-WA0007.jpg" target="_blank"><img src="https://i.ibb.co/yc0m3dYt/IMG-20260701-WA0007.jpg" alt="Event"></a>
+            <a class="gallery-item" href="https://i.ibb.co/wNCt3Fck/IMG-20260701-WA0015.jpg" target="_blank"><img src="https://i.ibb.co/wNCt3Fck/IMG-20260701-WA0015.jpg" alt="Event"></a>
+            <a class="gallery-item" href="https://i.ibb.co/jvLFss0b/IMG-20260701-WA0008.jpg" target="_blank"><img src="https://i.ibb.co/jvLFss0b/IMG-20260701-WA0008.jpg" alt="Event"></a>
+            <a class="gallery-item" href="https://i.ibb.co/M5GwNqR7/IMG-20260701-WA0012.jpg" target="_blank"><img src="https://i.ibb.co/M5GwNqR7/IMG-20260701-WA0012.jpg" alt="Event"></a>
+            <a class="gallery-item" href="https://i.ibb.co/wrxF8CKH/SAVE-20250313-200326.jpg" target="_blank"><img src="https://i.ibb.co/wrxF8CKH/SAVE-20250313-200326.jpg" alt="Event"></a>
+            <a class="gallery-item" href="https://i.ibb.co/m53ktjyn/1739456695539.jpg" target="_blank"><img src="https://i.ibb.co/m53ktjyn/1739456695539.jpg" alt="Event"></a>
+            <a class="gallery-item" href="https://i.ibb.co/cWZQ7y6/SAVE-20250212-173405.jpg" target="_blank"><img src="https://i.ibb.co/cWZQ7y6/SAVE-20250212-173405.jpg" alt="Event"></a>
+            <a class="gallery-item" href="https://cache.careers360.mobi/media/schools/social-media/media-gallery/17662/2023/3/14/Rangoli%20competition.jpg" target="_blank"><img src="https://cache.careers360.mobi/media/schools/social-media/media-gallery/17662/2023/3/14/Rangoli%20competition.jpg" alt="Rangoli Competition"></a>
+            <a class="gallery-item" href="https://cache.careers360.mobi/media/schools/social-media/media-gallery/17662/2023/3/14/Award.jpg" target="_blank"><img src="https://cache.careers360.mobi/media/schools/social-media/media-gallery/17662/2023/3/14/Award.jpg" alt="Award"></a>
+            <a class="gallery-item" href="https://cache.careers360.mobi/media/schools/social-media/media-gallery/17662/2023/3/14/Event.jpg" target="_blank"><img src="https://cache.careers360.mobi/media/schools/social-media/media-gallery/17662/2023/3/14/Event.jpg" alt="Event"></a>
+        </div>
+    </div>
+
+    <!-- 3. Sports -->
+    <div class="gallery-section" id="sports" style="display:none;">
+        <h2>Sports &amp; Activities</h2>
+        <div class="gallery-grid">
+            <a class="gallery-item" href="https://i.ibb.co/Pz0ZFynf/IMG-20260701-WA0022.jpg" target="_blank"><img src="https://i.ibb.co/Pz0ZFynf/IMG-20260701-WA0022.jpg" alt="Sports"></a>
+            <a class="gallery-item" href="https://i.ibb.co/QFVB3DRM/IMG-20260701-WA0009.jpg" target="_blank"><img src="https://i.ibb.co/QFVB3DRM/IMG-20260701-WA0009.jpg" alt="Sports"></a>
+            <a class="gallery-item" href="https://i.ibb.co/zVjcTx7p/IMG-20260701-WA0005.jpg" target="_blank"><img src="https://i.ibb.co/zVjcTx7p/IMG-20260701-WA0005.jpg" alt="Sports"></a>
+            <a class="gallery-item" href="https://i.ibb.co/nMthktdM/IMG-20260701-WA0016.jpg" target="_blank"><img src="https://i.ibb.co/nMthktdM/IMG-20260701-WA0016.jpg" alt="Sports"></a>
+            <a class="gallery-item" href="https://cache.careers360.mobi/media/schools/social-media/media-gallery/17662/2023/3/14/Games.jpg" target="_blank"><img src="https://cache.careers360.mobi/media/schools/social-media/media-gallery/17662/2023/3/14/Games.jpg" alt="Games"></a>
+        </div>
+    </div>
+
+    <!-- 4. Teachers Day -->
+    <div class="gallery-section" id="teachers" style="display:none;">
+        <h2>Teacher's Day</h2>
+        <div class="gallery-grid">
+            <a class="gallery-item" href="https://i.ibb.co/vvDMNByL/IMG-20240905-115616.jpg" target="_blank"><img src="https://i.ibb.co/vvDMNByL/IMG-20240905-115616.jpg" alt="Teacher's Day"></a>
+            <a class="gallery-item" href="https://i.ibb.co/mCgGJv4P/IMG-20240905-120813.jpg" target="_blank"><img src="https://i.ibb.co/mCgGJv4P/IMG-20240905-120813.jpg" alt="Teacher's Day"></a>
+            <a class="gallery-item" href="https://i.ibb.co/JjGkLNFT/IMG-20240905-120938.jpg" target="_blank"><img src="https://i.ibb.co/JjGkLNFT/IMG-20240905-120938.jpg" alt="Teacher's Day"></a>
+        </div>
+    </div>
+
+    <!-- 5. NEW: AWARDS & RECOGNITION SECTION FIXED -->
+    <div class="gallery-section" id="awards" style="display:none;">
+        <h2>Awards & Recognition</h2>
+        <div class="gallery-grid">
+            <a class="gallery-item" href="https://i.ibb.co/mV8S6DNX/IMG-20260807-WA0014.jpg" target="_blank">
+                <img src="https://i.ibb.co/mV8S6DNX/IMG-20260807-WA0014.jpg" alt="Award 1">
+            </a>
+            <a class="gallery-item" href="https://i.ibb.co/mrpJB2bx/IMG-20260807-WA0012.jpg" target="_blank">
+                <img src="https://i.ibb.co/mrpJB2bx/IMG-20260807-WA0012.jpg" alt="Award 2">
+            </a>
+            <a class="gallery-item" href="https://i.ibb.co/GfKx5zCZ/IMG-20260807-WA0013.jpg" target="_blank">
+                <img src="https://i.ibb.co/GfKx5zCZ/IMG-20260807-WA0013.jpg" alt="Award 3">
+            </a>
+        </div>
+    </div>
+
+    <!-- 6. Moments -->
+    <div class="gallery-section" id="moments" style="display:none;">
+        <h2>More Moments</h2>
+        <div class="gallery-grid">
+            <a class="gallery-item" href="https://cdn.postimage.me/2026/06/14/1000084909.jpg" target="_blank"><img src="https://cdn.postimage.me/2026/06/14/1000084909.jpg" alt="Moment"></a>
+            <a class="gallery-item" href="https://cdn.postimage.me/2026/06/14/1000084911.jpg" target="_blank"><img src="https://cdn.postimage.me/2026/06/14/1000084911.jpg" alt="Moment"></a>
+            <a class="gallery-item" href="https://cdn.postimage.me/2026/06/14/1000084910.jpg" target="_blank"><img src="https://cdn.postimage.me/2026/06/14/1000084910.jpg" alt="Moment"></a>
+            <a class="gallery-item" href="https://cdn.postimage.me/2026/06/14/1000084907.jpg" target="_blank"><img src="https://cdn.postimage.me/2026/06/14/1000084907.jpg" alt="Moment"></a>
+            <a class="gallery-item" href="https://cdn.postimage.me/2026/06/14/1000084908.jpg" target="_blank"><img src="https://cdn.postimage.me/2026/06/14/1000084908.jpg" alt="Moment"></a>
+            <a class="gallery-item" href="https://cdn.postimage.me/2026/06/14/1000084904.jpg" target="_blank"><img src="https://cdn.postimage.me/2026/06/14/1000084904.jpg" alt="Moment"></a>
+            <a class="gallery-item" href="https://cdn.postimage.me/2026/06/14/1000084905.jpg" target="_blank"><img src="https://cdn.postimage.me/2026/06/14/1000084905.jpg" alt="Moment"></a>
+            <a class="gallery-item" href="https://cdn.postimage.me/2026/06/14/1000084906.jpg" target="_blank"><img src="https://cdn.postimage.me/2026/06/14/1000084906.jpg" alt="Moment"></a>
+            <a class="gallery-item" href="https://cdn.postimage.me/2026/06/14/1000084903.jpg" target="_blank"><img src="https://cdn.postimage.me/2026/06/14/1000084903.jpg" alt="Moment"></a>
+        </div>
+    </div>
+
+    <footer>© 2026 Divya Jyoti Public School.</footer>
+
+    <script>
+        function toggleSidebar() { 
+            document.getElementById('sidebar').classList.toggle('active'); 
+        }
+
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        // Updated JS sections mapping - added 'awards'
+        const sections = { 
+            infra: document.getElementById('infra'), 
+            events: document.getElementById('events'), 
+            sports: document.getElementById('sports'), 
+            teachers: document.getElementById('teachers'), 
+            awards: document.getElementById('awards'), // Yahan awards add kiya hai
+            moments: document.getElementById('moments') 
+        };
+        
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                tabBtns.forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                // Hide all sections
+                Object.keys(sections).forEach(key => { 
+                    if(sections[key]) sections[key].style.display = 'none'; 
+                });
+                
+                // Show targeted section
+                const targetId = btn.dataset.target;
+                if(sections[targetId]) {
+                    sections[targetId].style.display = 'block';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

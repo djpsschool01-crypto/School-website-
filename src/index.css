@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+:root {
+  /* Single Fixed Theme: BBKSS Navy, Brass Gold & Warm Cream */
+  --bg-canvas: #faf8f3;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f4f1e8;
+  --border-hairline: rgba(15, 39, 77, 0.12);
+  --border-accent: rgba(181, 137, 39, 0.42);
+  --text-primary: #102546;
+  --text-secondary: #3f4d61;
+  --text-muted: #647185;
+  --navy-deep: #0f274d;
+  --navy-brand: #13315c;
+  --navy-soft: rgba(15, 39, 77, 0.08);
+  --accent-gold: #b58927;
+  --accent-gold-hover: #99721d;
+  --accent-gold-soft: rgba(181, 137, 39, 0.12);
+  --accent-gold-contrast: #ffffff;
+  --footer-bg: #0f274d;
+  --footer-text: #f3f5f8;
+  --footer-muted: #b6c2d4;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Poppins', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono-nums {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent-gold);
+    outline-offset: 2px;
+  }
+}
+
+/* Custom hairline scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(181, 137, 39, 0.38);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(181, 137, 39, 0.65);
+}
+
+/* Compositor-only subtle animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Animated 3D DJPS Buddy Robot — compositor-only transforms & opacity */
+@keyframes robotFloat {
+  0%, 100% { transform: translateY(0px) rotate(-0.8deg); }
+  50% { transform: translateY(-6px) rotate(1deg); }
+}
+
+@keyframes robotShadow {
+  0%, 100% { transform: scaleX(1); opacity: 0.34; }
+  50% { transform: scaleX(0.8); opacity: 0.18; }
+}
+
+@keyframes robotWave {
+  0%, 72%, 100% { transform: rotate(0deg); }
+  78% { transform: rotate(-28deg); }
+  84% { transform: rotate(-10deg); }
+  90% { transform: rotate(-26deg); }
+  96% { transform: rotate(-6deg); }
+}
+
+@keyframes robotBlink {
+  0%, 44%, 48%, 92%, 96%, 100% { transform: scaleY(1); }
+  46%, 94% { transform: scaleY(0.12); }
+}
+
+@keyframes robotHeadTilt {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-3.5deg); }
+  45% { transform: rotate(2.8deg); }
+}
+
+@keyframes robotAntennaPulse {
+  0%, 100% { opacity: 0.72; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.16); }
+}
+
+@keyframes robotOrbit {
+  from { transform: rotate(-14deg) rotateZ(0deg); }
+  to { transform: rotate(-14deg) rotateZ(360deg); }
+}
+
+@keyframes robotCorePulse {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
+}
+
+.robot-float {
+  animation: robotFloat 3.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.robot-shadow {
+  animation: robotShadow 3.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.robot-wave {
+  animation: robotWave 5.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 20% 25%;
+}
+
+.robot-blink {
+  animation: robotBlink 4.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.robot-head-tilt {
+  animation: robotHeadTilt 6.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+}
+
+.robot-antenna-pulse {
+  animation: robotAntennaPulse 2.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.robot-orbit {
+  animation: robotOrbit 11s linear infinite;
+  transform-origin: 60px 76px;
+}
+
+.robot-core-pulse {
+  animation: robotCorePulse 2.6s ease-in-out infinite;
+}
+
+@media print {
+  header, aside, nav, footer, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-fade-up,
+  .robot-float,
+  .robot-shadow,
+  .robot-wave,
+  .robot-blink,
+  .robot-head-tilt,
+  .robot-antenna-pulse,
+  .robot-orbit,
+  .robot-core-pulse {
+    animation: none !important;
+  }
+}

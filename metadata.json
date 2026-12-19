@@ -1,0 +1,6 @@
+{
+  "name": "Divya Jyoti Public School",
+  "description": "Official website and multi-role editable school portal for Divya Jyoti Public School, Chandauli (CBSE Affiliation No. 2132727) with live Firebase CMS, academic archives, disclosures, and GitHub Pages deployment.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
