@@ -384,11 +384,14 @@ export async function fetchAllUsers(): Promise<UserProfile[]> {
 
 export async function saveUserProfile(profile: UserProfile): Promise<void> {
   try {
-    await withTimeout(
-      setDoc(doc(db, 'Users', profile.uid), {
+    const cleanProfile = Object.fromEntries(
+      Object.entries({
         ...profile,
         updatedAt: new Date().toISOString(),
-      }),
+      }).filter(([, value]) => value !== undefined)
+    );
+    await withTimeout(
+      setDoc(doc(db, 'Users', profile.uid), cleanProfile),
       15000
     );
   } catch (err) {
