@@ -183,7 +183,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
             { label: isHi ? 'स्थापना वर्ष' : 'Established', value: siteConfig.establishedYear },
             { label: isHi ? 'CBSE संबद्धता सं.' : 'CBSE Affiliation', value: siteConfig.affiliationNo },
             { label: isHi ? 'कक्षाएँ' : 'Academic Wings', value: 'Nursery – XII' },
-            { label: isHi ? 'संकाय वर्ग' : 'Senior Streams', value: 'PCM · PCB · Com · Hum' },
+            { label: isHi ? 'संकाय वर्ग' : 'Senior Streams', value: 'PCM · PCB · Com' },
           ].map((stat) => (
             <div key={stat.label} className="px-5 py-6 sm:px-7">
               <p className="text-xs font-medium text-[var(--text-muted)]">
